@@ -72,9 +72,7 @@ The figure lamp is printed in PLA on a Bambu Lab P2S. The head is a translucent 
 |---|---|
 | Round warm-white LED light kit (cable, button and USB plug included) | [AliExpress listing 1005012059230515](https://www.aliexpress.com/item/1005012059230515.html). Choose the warm-white version. Check the listing's diameter and thickness against the head opening before you buy. |
 
-![Luminous Muse digital preview with a black body and red bra and pants](images/luminous_muse_preview.png)
-
-*Digital preview of the design, not a photo of a finished print. Add a studio photo of the printed lamp here once it is finished.*
+![Luminous Muse lamp on a bedside table in a modern bedroom](images/luminous-muse-bedside.jpg)
 
 Print files for this lamp are in `print/`:
 
