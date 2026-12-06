@@ -76,7 +76,10 @@ The figure lamp is printed in PLA on a Bambu Lab P2S. The head is a translucent 
 
 Print files for this lamp are in `print/`:
 
-- `print/02_figure_2colour_black_red.3mf`: two colours. Black matte PLA for the body (filament 1), red PLA for the bra and pants (filament 2).
-- `print/02_figure_1colour_black.3mf`: one colour, black matte PLA, if you don't need the red bra and pants.
+- `print/02_figure_2colour_black_red.3mf`: figure (black matte PLA body, red PLA bra and pants). Back groove closed; neck has a small capsule clip for the mount.
+- `print/04_light_mount_ready.3mf`: print next. Mount with side wire notch and rounded key clip that locks into the neck.
+- `print/03_head_17cm.stl`: translucent shade with a single center-back collar wire opening. Print last, crown-down. Prefer translucent/clear PETG or PLA.
 
-Both files have the P2S print settings built in: 0.16 mm layers, 3 walls, tree supports, 8% gyroid infill.
+The figure and mount 3MFs have P2S print settings built in: 0.16 mm layers, 3 walls, tree supports, 8% gyroid infill (0% for the head).
+
+Cable path: LED kit cable exits the mount side notch, then through the head collar opening — it does not run down the spine. No back cover part.
