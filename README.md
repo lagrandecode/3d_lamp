@@ -1,5 +1,7 @@
 # 3D Studio Lamps
 
+![Adjustable phone stand on a desk](print/phone_stand/amazon_full_desk.jpg)
+
 Printable LED lights for a studio. The housing, yoke, and mounts are 3D-printed. The light itself is a bought high-CRI LED, a matched driver, and an aluminum heatsink.
 
 These ten shots are the build options: each one is a housing you can print in PETG and wire in a real room.
