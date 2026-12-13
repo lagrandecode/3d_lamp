@@ -2,6 +2,12 @@
 
 ![Adjustable phone stand on a desk](print/phone_stand/amazon_full_desk.jpg)
 
+## PS5 controller mount
+
+A small PLA plate with two grip slots. It prints flat on a Bambu Lab P2S, 30 × 85 × 12.5 mm. The file is `print/ps5_controller_mount/PS5_Controller_Mount_flat.stl`.
+
+![PS5 controller held in a desk mount](print/ps5_controller_mount/ps5_mount_desk.jpg)
+
 Printable LED lights for a studio. The housing, yoke, and mounts are 3D-printed. The light itself is a bought high-CRI LED, a matched driver, and an aluminum heatsink.
 
 These ten shots are the build options: each one is a housing you can print in PETG and wire in a real room.
