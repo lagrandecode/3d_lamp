@@ -8,6 +8,10 @@ A small PLA plate with two grip slots. It prints flat on a Bambu Lab P2S, 30 × 
 
 ![PS5 controller held in a desk mount](print/ps5_controller_mount/ps5_mount_desk.jpg)
 
+## Under-desk headphone holder
+
+A PLA hook that clamps under a desk and holds a pair of headphones. It prints on a Bambu Lab P2S in black PLA, 90 × 55 × 60 mm. The file is `print/headphone_holder/headphone_holder_underdesk.stl`.
+
 Printable LED lights for a studio. The housing, yoke, and mounts are 3D-printed. The light itself is a bought high-CRI LED, a matched driver, and an aluminum heatsink.
 
 These ten shots are the build options: each one is a housing you can print in PETG and wire in a real room.
