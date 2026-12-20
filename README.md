@@ -12,6 +12,32 @@ A small PLA plate with two grip slots. It prints flat on a Bambu Lab P2S, 30 × 
 
 A PLA hook that clamps under a desk and holds a pair of headphones. It prints on a Bambu Lab P2S in black PLA, 90 × 55 × 60 mm. The file is `print/headphone_holder/headphone_holder_underdesk.stl`.
 
+## MagSafe charger stand concepts
+
+Concept renders for a printed iPhone charger stand. Each one is built around an Apple MagSafe charger puck (55.9 mm across, 5.3 mm thick), with a MagSafe magnet ring for cases that need it and a USB LED strip for the glow. None of these is modeled yet; the images live in `assets/magsafe_charger/`.
+
+| Design | Phone position | Light |
+| --- | --- | --- |
+| Desk stand | Upright | None |
+| Landscape cradle | Sideways | Warm underglow |
+| Vertical LED tower | Upright | LED strip up the spine |
+| Crescent moon | Sideways | Warm LED in the inner curve |
+| Honeycomb RGB tower | Upright | Violet-to-cyan RGB inside the lattice |
+| Organizer dock | Sideways | Warm LED under the lip |
+| Retro TV | Sideways, as the screen | Orange LED vents |
+| Infinity glow | Upright | Internally lit smoky PETG loop |
+
+![Desk stand](assets/magsafe_charger/magsafe_stand_desk.jpg)
+![Landscape cradle](assets/magsafe_charger/magsafe_cradle_landscape.jpg)
+![Vertical LED tower](assets/magsafe_charger/magsafe_tower_vertical_led.jpg)
+![Crescent moon](assets/magsafe_charger/magsafe_crescent_moon.jpg)
+![Honeycomb RGB tower](assets/magsafe_charger/magsafe_honeycomb_rgb.jpg)
+![Organizer dock](assets/magsafe_charger/magsafe_organizer_dock.jpg)
+![Retro TV](assets/magsafe_charger/magsafe_retro_tv.jpg)
+![Infinity glow](assets/magsafe_charger/magsafe_infinity_glow.jpg)
+
+## Studio lamps
+
 Printable LED lights for a studio. The housing, yoke, and mounts are 3D-printed. The light itself is a bought high-CRI LED, a matched driver, and an aluminum heatsink.
 
 These ten shots are the build options: each one is a housing you can print in PETG and wire in a real room.
