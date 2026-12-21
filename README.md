@@ -60,7 +60,7 @@ A low curved cradle that holds the phone sideways for a bedside clock, with a wa
 
 Five small parts, about $14 in total:
 
-1. [15W charger board with coil][mag15], about $2. Pick the option whose photo shows a green board with a USB-C port, and check the listing says 5V/9V/12V input. This board is not magnetic: the cradle holds the phone in place, and an iPhone charges at 7.5W on it.
+1. [Diymore 15W charger board with coil][diymore], about $2–4. Pick the Type-C 15W version: a green board with a USB-C port and two solder pads marked + and −, rated 5V/9V/12V input. Do not buy boards with five pads (CC, D+, D−, −, +); they expect USB data lines. This board is not magnetic: the cradle holds the phone in place, and an iPhone charges at 7.5W on it.
 2. [LED strip][ws], about $3. Choose 1m, 60 LEDs/m, white PCB, IP30.
 3. [ESP32-C3 SuperMini][esp], about $3. Controls the lights from your phone.
 4. [Mini560 5V power board][buck], about $2. Choose the 5V output option.
@@ -75,6 +75,8 @@ Target size: 190 × 80 × 75 mm, with the phone leaning back 20°.
 **Why 9V:** many phone chargers, including Apple's 20W and 30W, cannot give 12V. Every USB-C fast charger can give 9V, and the charger board runs at full power on 9V. The whole stand draws about 15W, so a 20W charger is enough.
 
 **Wiring: nine wires**
+
+![Landscape cradle wiring on the real boards](assets/magsafe_charger/cradle_wiring.png)
 
 ```
  Wall charger (USB-C, 20W+)
@@ -113,9 +115,9 @@ Wires 1 and 3 share the USB-C power board's + pad: twist them together and solde
 **Build steps: test after each stage so a mistake can't damage the next board**
 
 1. **Set up the ESP32 on its own.** Plug it into your computer and open [install.wled.me](https://install.wled.me) in Chrome. Install WLED, connect your phone to the `WLED-AP` Wi-Fi network (password `wled1234`), and add your home Wi-Fi. In LED Preferences set: LED type WS281x, colour order GRB, data pin 10, length 15, and maximum current 800 mA. Unplug it from the computer.
-2. **Set the USB-C power board to 9V.** It ships set to 12V by a tiny 0 Ω resistor or solder bridge on the 12V pad. Move it to the 9V pad, unless you bought the 9V option.
-3. **Test the USB-C power board.** Plug it into your charger and measure its + and − pads with the multimeter. It must read 8.8 to 9.2V. Unplug it.
-4. **Add the Mini560.** Solder wires 3 and 4, plug in, and measure Mini560 OUT+ to OUT−. It must read 4.9 to 5.2V. If it reads about 9V you have the wrong Mini560 version; stop there. Unplug.
+2. **Set the USB-C power board to 9V.** The TENSTAR board has three small switches marked 1, 2, 3 with "ON" printed at one end. Push all three to the ON side.
+3. **Test the USB-C power board.** Plug it into your charger and measure the big VCC and GND holes with the multimeter. It must read 8.8 to 9.2V. Unplug it.
+4. **Add the Mini560.** The input side has 2 capacitors; the output side has the small LED and 4 capacitors, and the arrow on the back points from input to output. Solder wires 3 and 4 to the input side, plug in, and measure OUT+ to OUT−. It must read 4.9 to 5.2V. If it reads about 9V you have the 9V version; stop there. Unplug.
 5. **Add the lights.** Cut the strip after the 15th LED, on the copper line between pads. The strip's arrows must point away from the end you solder to. Solder wires 5 to 9. Plug in: the LEDs light up within a few seconds, and the WLED app on your phone changes their colour. Unplug.
 6. **Add the charger board.** Solder wires 1 and 2. Plug in, lay the phone straight on the coil without a case, and check for the charging sign. Unplug.
 7. **Insulate.** Cover every bare solder joint with heat-shrink or Kapton tape, and wrap each board so no two boards can touch.
@@ -367,6 +369,7 @@ Target size: base 110 mm across, total height 200 mm.
 | Part | Link |
 | --- | --- |
 | 15W magnetic charger board with coil | [AliExpress item 1005010806359645][mag15] |
+| Diymore 15W charger board, Type-C version (landscape cradle) | [AliExpress search][diymore] |
 | Apple Watch 3W magnetic charger board | [AliExpress search][watch] |
 | 5V Qi charger board with coil | [AliExpress item 33061774295][qi5] |
 | CH224K USB-C PD trigger board, 3-pack | [AliExpress item 1005007889747084][pd] |
@@ -386,6 +389,7 @@ Target size: base 110 mm across, total height 200 mm.
 | Translucent smoke PETG | [AliExpress search][smoke_petg] |
 
 [mag15]: https://www.aliexpress.com/item/1005010806359645.html
+[diymore]: https://www.aliexpress.com/w/wholesale-diymore-15w-wireless-charging-module-type-c.html
 [watch]: https://www.aliexpress.com/w/wholesale-apple-watch-wireless-charging-module.html
 [qi5]: https://www.aliexpress.com/item/33061774295.html
 [pd]: https://www.aliexpress.com/item/1005007889747084.html
