@@ -16,7 +16,7 @@ A PLA hook that clamps under a desk and holds a pair of headphones. It prints on
 
 Eight printed iPhone charger stands, each with its own parts list and build steps. The images are concept renders and none of the stands is modeled yet, so the sizes below are targets. They live in `assets/magsafe_charger/`.
 
-Every stand is built from scratch around bare charging boards and runs on one USB-C cable. A USB-C PD trigger board asks the wall adapter for 12V. The 12V feeds the phone charger board directly, and a step-down board turns it into 5V for the lights and the smaller chargers. Use 12V rather than 9V: a USB-C adapter gives at most 3A, so 9V tops out at 27W while 12V gives 36W.
+Every stand is built from scratch around bare charging boards and runs on one USB-C cable. A USB-C PD trigger board asks the wall adapter for 12V. The 12V feeds the phone charger board directly, and a step-down board turns it into 5V for the lights and the smaller chargers. Use 12V rather than 9V: a USB-C adapter gives at most 3A, so 9V tops out at 27W while 12V gives 36W. Many phone chargers cannot give 12V, so these designs list an adapter that can. The landscape cradle needs only about 15W, so it runs on 9V from a phone charger you already own.
 
 Prices are approximate AliExpress prices from December 2026; check the listing before buying. Every link is collected under [Parts links](#parts-links) at the end of this section.
 
@@ -60,28 +60,75 @@ A low curved cradle that holds the phone sideways for a bedside clock, with a wa
 
 Five small parts, about $14 in total:
 
-1. [Magnetic charger board][mag15], about $2. Charges the phone.
-2. [LED strip][ws], about $3. Choose 1m, 60 LEDs/m, white PCB.
-3. [ESP32-C3 controller][esp], about $3. Controls the lights from your phone.
-4. [5V power board][buck], about $2. Choose the 5V option. Powers the lights.
-5. [USB-C power board][pd], about $3.45 for a pack of 3. The one cable plugs in here.
+1. [15W charger board with coil][mag15], about $2. Pick the option whose photo shows a green board with a USB-C port, and check the listing says 5V/9V/12V input. This board is not magnetic: the cradle holds the phone in place, and an iPhone charges at 7.5W on it.
+2. [LED strip][ws], about $3. Choose 1m, 60 LEDs/m, white PCB, IP30.
+3. [ESP32-C3 SuperMini][esp], about $3. Controls the lights from your phone.
+4. [Mini560 5V power board][buck], about $2. Choose the 5V output option.
+5. [CH224K USB-C power board][pd], about $3.45 for a pack of 3. The one cable plugs in here. If the listing offers a voltage choice, pick 9V.
 
-Also needed, already owned: a USB-C phone charger of 30W or more (the wattage is printed on it; 20W is not enough), and black PLA (A4 in the AMS), about 120 g.
+Already owned: a USB-C phone charger of 20W or more, and black PLA (A4 in the AMS), about 120 g.
+
+Tools: the soldering station, solder with flux, a multimeter (about $8 if you don't have one; it is the one tool that stops you frying a board), wire strippers, heat-shrink tube or Kapton tape, and a hot glue gun. About 1 m each of red and black wire, plus one short wire for the LED signal.
 
 Target size: 190 × 80 × 75 mm, with the phone leaning back 20°.
 
-**Build steps**
+**Why 9V:** many phone chargers, including Apple's 20W and 30W, cannot give 12V. Every USB-C fast charger can give 9V, and the charger board runs at full power on 9V. The whole stand draws about 15W, so a 20W charger is enough.
 
-1. Print the body and the snap-on bottom plate in black PLA.
-2. Load WLED onto the ESP32-C3 from [install.wled.me](https://install.wled.me) in Chrome. Set the LED output to GPIO 10, 15 LEDs, and a 1000 mA limit.
-3. Plug the USB-C power board into your charger and check it reads 12V with a multimeter.
-4. Solder the USB-C power board output to the charger board and to the 5V power board.
-5. Solder the 5V power board output to the ESP32 5V pin and the LED strip 5V pad. Join all the grounds.
-6. Solder ESP32 GPIO 10 to the LED strip's DIN pad.
-7. Cut 15 LEDs off the strip and stick them in the channel along the bottom edge, arrows pointing away from the ESP32.
-8. Fix the charger coil in its pocket behind the back rest with a drop of hot glue.
-9. Snap on the bottom plate.
-10. Test: the phone charges, and the WLED app on your phone turns the light on and changes colour.
+**Wiring: nine wires**
+
+```
+ Wall charger (USB-C, 20W+)
+          │ one USB-C cable
+ ┌────────▼────────┐
+ │ CH224K USB-C    │  set to 9V
+ │ power board     │
+ └───┬─────────┬───┘
+    +│         │−
+     ├─────────┼──────► Charger board  +  pad      (wire 1)
+     │         ├──────► Charger board  −  pad      (wire 2)
+     └─────────┼──────► Mini560  IN+               (wire 3)
+               └──────► Mini560  IN− / GND         (wire 4)
+
+ Mini560 OUT+ ──┬─────► ESP32-C3  "5V"             (wire 5)
+                └─────► LED strip "+5V"            (wire 7)
+ Mini560 OUT− ──┬─────► ESP32-C3  "G"              (wire 6)
+                └─────► LED strip "GND"            (wire 8)
+ ESP32-C3 "10" ───────► LED strip "Din"            (wire 9)
+```
+
+| Wire | From | To | Wire to use |
+| --- | --- | --- | --- |
+| 1 | USB-C power board + | Charger board + pad | Red, thick (22 AWG) |
+| 2 | USB-C power board − | Charger board − pad | Black, thick |
+| 3 | USB-C power board + | Mini560 IN+ | Red, thick |
+| 4 | USB-C power board − | Mini560 IN− (GND) | Black, thick |
+| 5 | Mini560 OUT+ | ESP32-C3 pin "5V" | Red, thin (26 AWG) |
+| 6 | Mini560 OUT− | ESP32-C3 pin "G" | Black, thin |
+| 7 | Mini560 OUT+ | LED strip "+5V" | Red, thick |
+| 8 | Mini560 OUT− | LED strip "GND" | Black, thick |
+| 9 | ESP32-C3 pin "10" | LED strip "Din" | Any colour, thin, under 10 cm |
+
+Wires 1 and 3 share the USB-C power board's + pad: twist them together and solder them as one. Do the same with wires 2 and 4 on the − pad, wires 5 and 7 on Mini560 OUT+, and wires 6 and 8 on Mini560 OUT−. Leave the Mini560 EN pad and the charger board's indicator-LED pads unconnected.
+
+**Build steps: test after each stage so a mistake can't damage the next board**
+
+1. **Set up the ESP32 on its own.** Plug it into your computer and open [install.wled.me](https://install.wled.me) in Chrome. Install WLED, connect your phone to the `WLED-AP` Wi-Fi network (password `wled1234`), and add your home Wi-Fi. In LED Preferences set: LED type WS281x, colour order GRB, data pin 10, length 15, and maximum current 800 mA. Unplug it from the computer.
+2. **Set the USB-C power board to 9V.** It ships set to 12V by a tiny 0 Ω resistor or solder bridge on the 12V pad. Move it to the 9V pad, unless you bought the 9V option.
+3. **Test the USB-C power board.** Plug it into your charger and measure its + and − pads with the multimeter. It must read 8.8 to 9.2V. Unplug it.
+4. **Add the Mini560.** Solder wires 3 and 4, plug in, and measure Mini560 OUT+ to OUT−. It must read 4.9 to 5.2V. If it reads about 9V you have the wrong Mini560 version; stop there. Unplug.
+5. **Add the lights.** Cut the strip after the 15th LED, on the copper line between pads. The strip's arrows must point away from the end you solder to. Solder wires 5 to 9. Plug in: the LEDs light up within a few seconds, and the WLED app on your phone changes their colour. Unplug.
+6. **Add the charger board.** Solder wires 1 and 2. Plug in, lay the phone straight on the coil without a case, and check for the charging sign. Unplug.
+7. **Insulate.** Cover every bare solder joint with heat-shrink or Kapton tape, and wrap each board so no two boards can touch.
+8. **Print and fit.** Print the body and the snap-on bottom plate in black PLA. Stick the coil into its pocket behind the back rest with the flat side facing the phone, centred where the Apple logo sits. Hot-glue the boards into the base, keeping the USB-C port flush with the back and leaving the charger board next to the vent. Stick the LED strip in the channel along the bottom edge.
+9. **Final test.** Snap on the bottom plate, plug in, put the phone in the cradle, and check that it charges and the lights respond to the app.
+
+**Mistakes that kill parts**
+
+- Never plug a USB cable into the ESP32 while the stand is powered. Its USB port and its 5V pin connect to each other, so two power sources would fight. To update WLED later, do it over Wi-Fi from the app.
+- Never plug anything into the charger board's own USB-C port. It gets power only from its pads.
+- Check + and − with the multimeter before every new connection. A reversed wire kills the Mini560 or the ESP32 instantly.
+- Keep metal away from the coil. Only plastic and the phone case can sit between the coil and the phone, about 2–6 mm in total.
+- The coil wires are about 50 mm long and can be lengthened to 250 mm at most. Any longer and charging becomes unreliable.
 
 ### 3. Vertical LED tower
 
