@@ -132,6 +132,12 @@ Wires 1 and 3 share the USB-C power board's + pad: twist them together and solde
 - Keep metal away from the coil. Only plastic and the phone case can sit between the coil and the phone, about 2–6 mm in total.
 - The coil wires are about 50 mm long and can be lengthened to 250 mm at most. Any longer and charging becomes unreliable.
 
+**Upgrade idea: fire screen**
+
+![Landscape cradle with a fire screen](assets/magsafe_charger/magsafe_cradle_fire_stages.jpg)
+
+A small screen in the front of the stand shows a flame that grows as the phone charges: a tiny ember when the phone is placed, a growing flame while it charges, a tall flame when it is almost full, and a big fire with "FULL" at the end. The stand works this out on its own by measuring how much power the phone draws, with an INA219 current sensor between the USB-C board and the charger board; nothing is set up on the phone. It cannot show the phone's exact battery percentage, because the iPhone does not send that to a charger. Not designed yet.
+
 ### 3. Vertical LED tower
 
 ![Vertical LED tower](assets/magsafe_charger/magsafe_tower_vertical_led.jpg)
