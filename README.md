@@ -58,35 +58,30 @@ A low curved cradle that holds the phone sideways for a bedside clock, with a wa
 
 **Requirements**
 
-| Part | Qty | Approx. price |
-| --- | --- | --- |
-| [15W magnetic charger board with coil][mag15], 12V input | 1 | $2–3 |
-| [CH224K USB-C PD trigger board][pd] (3-pack), left on 12V | 1 | $3.45 per pack |
-| [Mini560 step-down board, 5V output][buck] | 1 | $1.94 |
-| [ESP32-C3 SuperMini][esp] | 1 | $2.50–3 |
-| [WS2812B strip, 1 m, 60 LEDs/m, white PCB, IP30][ws] (uses about 25 cm, 15 LEDs) | 1 | $3 |
-| [TTP223 touch pad][ttp] | 1 | $0.50 |
-| [Baseus 45W USB-C adapter][adapter] | 1 | $15–22 |
-| [Magnet ring sticker][ring], only if needed | 1 | $1.50 |
-| [Silicone wire, 22 and 26 AWG][wire] | 1 m each | $2–3 |
-| [M3 heat-set inserts and screws][inserts] | 4 | $2–3 |
-| [Rubber feet][feet] | 4 | $1 |
-| Black PLA for the body, white PETG for the light strip cover | about 120 g + 15 g | |
+Five small parts, about $14 in total:
+
+1. [Magnetic charger board][mag15], about $2. Charges the phone.
+2. [LED strip][ws], about $3. Choose 1m, 60 LEDs/m, white PCB.
+3. [ESP32-C3 controller][esp], about $3. Controls the lights from your phone.
+4. [5V power board][buck], about $2. Choose the 5V option. Powers the lights.
+5. [USB-C power board][pd], about $3.45 for a pack of 3. The one cable plugs in here.
+
+Also needed, already owned: a USB-C phone charger of 30W or more (the wattage is printed on it; 20W is not enough), and black PLA (A4 in the AMS), about 120 g.
 
 Target size: 190 × 80 × 75 mm, with the phone leaning back 20°.
 
 **Build steps**
 
-1. Print the body, the bottom plate, and the thin white PETG diffuser strip that runs along the bottom edge.
-2. Load WLED onto the ESP32-C3 from [install.wled.me](https://install.wled.me) in Chrome. In WLED, set the LED output to GPIO 10, the LED count to 15, the maximum current to 1000 mA, and a button on GPIO 3.
-3. Check that the PD trigger board reads 12V.
-4. Wire the 12V side: PD trigger output to the charger board input and to the Mini560 input.
-5. Wire the 5V side: Mini560 output to the ESP32 5V pin, the LED strip 5V pad, and the TTP223 VCC. Join every ground together.
-6. Wire the signals: ESP32 GPIO 10 to the strip's DIN pad, and TTP223 OUT to GPIO 3.
-7. Stick the strip in the channel behind the diffuser with the arrows pointing away from the ESP32.
-8. Fix the coil in its pocket 1.5 mm behind the back rest, and mount the touch pad under the marked spot on the top.
-9. Melt the heat-set inserts into the body, then screw the bottom plate on and add the feet.
-10. Test: the phone charges, a tap changes the light mode, and the WLED app on your phone finds the stand.
+1. Print the body and the snap-on bottom plate in black PLA.
+2. Load WLED onto the ESP32-C3 from [install.wled.me](https://install.wled.me) in Chrome. Set the LED output to GPIO 10, 15 LEDs, and a 1000 mA limit.
+3. Plug the USB-C power board into your charger and check it reads 12V with a multimeter.
+4. Solder the USB-C power board output to the charger board and to the 5V power board.
+5. Solder the 5V power board output to the ESP32 5V pin and the LED strip 5V pad. Join all the grounds.
+6. Solder ESP32 GPIO 10 to the LED strip's DIN pad.
+7. Cut 15 LEDs off the strip and stick them in the channel along the bottom edge, arrows pointing away from the ESP32.
+8. Fix the charger coil in its pocket behind the back rest with a drop of hot glue.
+9. Snap on the bottom plate.
+10. Test: the phone charges, and the WLED app on your phone turns the light on and changes colour.
 
 ### 3. Vertical LED tower
 
