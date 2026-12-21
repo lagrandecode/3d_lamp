@@ -14,27 +14,353 @@ A PLA hook that clamps under a desk and holds a pair of headphones. It prints on
 
 ## MagSafe charger stand concepts
 
-Concept renders for a printed iPhone charger stand. Each one is built around an Apple MagSafe charger puck (55.9 mm across, 5.3 mm thick), with a MagSafe magnet ring for cases that need it and a USB LED strip for the glow. None of these is modeled yet; the images live in `assets/magsafe_charger/`.
+Eight printed iPhone charger stands, each with its own parts list and build steps. The images are concept renders and none of the stands is modeled yet, so the sizes below are targets. They live in `assets/magsafe_charger/`.
 
-| Design | Phone position | Light |
-| --- | --- | --- |
-| Desk stand | Upright | None |
-| Landscape cradle | Sideways | Warm underglow |
-| Vertical LED tower | Upright | LED strip up the spine |
-| Crescent moon | Sideways | Warm LED in the inner curve |
-| Honeycomb RGB tower | Upright | Violet-to-cyan RGB inside the lattice |
-| Organizer dock | Sideways | Warm LED under the lip |
-| Retro TV | Sideways, as the screen | Orange LED vents |
-| Infinity glow | Upright | Internally lit smoky PETG loop |
+Every stand is built from scratch around bare charging boards and runs on one USB-C cable. A USB-C PD trigger board asks the wall adapter for 12V. The 12V feeds the phone charger board directly, and a step-down board turns it into 5V for the lights and the smaller chargers. Use 12V rather than 9V: a USB-C adapter gives at most 3A, so 9V tops out at 27W while 12V gives 36W.
+
+Prices are approximate AliExpress prices from December 2026; check the listing before buying. Every link is collected under [Parts links](#parts-links) at the end of this section.
+
+### 1. Desk stand
 
 ![Desk stand](assets/magsafe_charger/magsafe_stand_desk.jpg)
+
+A plain upright stand with the charger set flush in the face and no lights. It is the simplest build and a good first test of the charging board.
+
+**Requirements**
+
+| Part | Qty | Approx. price |
+| --- | --- | --- |
+| [15W magnetic charger board with coil][mag15], 12V input | 1 | $2–3 |
+| [CH224K USB-C PD trigger board][pd] (3-pack), left on 12V | 1 | $3.45 per pack |
+| [Baseus 45W USB-C adapter][adapter] | 1 | $15–22 |
+| [Magnet ring sticker][ring], only for a phone or case without MagSafe | 1–2 | $1.50 |
+| [Silicone wire, 22 AWG][wire] | 1 m | $2 |
+| [Rubber feet][feet] | 4 | $1 |
+| Black PLA (A4 in the AMS) | about 80 g | |
+
+Target size: 80 × 90 × 130 mm, with the face tilted back 15°.
+
+**Build steps**
+
+1. Print the stand face down on the plate so the front comes out smooth. The coil pocket is 1.5 mm behind the face.
+2. Plug the PD trigger board into the adapter and measure its output with a multimeter. It must read 12V before anything else is connected.
+3. Solder the PD trigger output (+ and −) to the charger board's input pads with 22 AWG wire.
+4. Press the coil into the pocket with its flat side facing the front, and hold it with a drop of hot glue or Kapton tape.
+5. Push the PD trigger board into the slot at the back so its USB-C port sits flush with the outside.
+6. Put the phone on and check that it shows the charging icon and snaps into place. If it doesn't, the coil is too far from the face; reprint with a thinner front wall.
+7. Stick the rubber feet under the base.
+
+### 2. Landscape cradle
+
 ![Landscape cradle](assets/magsafe_charger/magsafe_cradle_landscape.jpg)
+
+A low curved cradle that holds the phone sideways for a bedside clock, with a warm glow along the bottom edge.
+
+**Requirements**
+
+| Part | Qty | Approx. price |
+| --- | --- | --- |
+| [15W magnetic charger board with coil][mag15], 12V input | 1 | $2–3 |
+| [CH224K USB-C PD trigger board][pd] (3-pack), left on 12V | 1 | $3.45 per pack |
+| [Mini560 step-down board, 5V output][buck] | 1 | $1.94 |
+| [ESP32-C3 SuperMini][esp] | 1 | $2.50–3 |
+| [WS2812B strip, 1 m, 60 LEDs/m, white PCB, IP30][ws] (uses about 25 cm, 15 LEDs) | 1 | $3 |
+| [TTP223 touch pad][ttp] | 1 | $0.50 |
+| [Baseus 45W USB-C adapter][adapter] | 1 | $15–22 |
+| [Magnet ring sticker][ring], only if needed | 1 | $1.50 |
+| [Silicone wire, 22 and 26 AWG][wire] | 1 m each | $2–3 |
+| [M3 heat-set inserts and screws][inserts] | 4 | $2–3 |
+| [Rubber feet][feet] | 4 | $1 |
+| Black PLA for the body, white PETG for the light strip cover | about 120 g + 15 g | |
+
+Target size: 190 × 80 × 75 mm, with the phone leaning back 20°.
+
+**Build steps**
+
+1. Print the body, the bottom plate, and the thin white PETG diffuser strip that runs along the bottom edge.
+2. Load WLED onto the ESP32-C3 from [install.wled.me](https://install.wled.me) in Chrome. In WLED, set the LED output to GPIO 10, the LED count to 15, the maximum current to 1000 mA, and a button on GPIO 3.
+3. Check that the PD trigger board reads 12V.
+4. Wire the 12V side: PD trigger output to the charger board input and to the Mini560 input.
+5. Wire the 5V side: Mini560 output to the ESP32 5V pin, the LED strip 5V pad, and the TTP223 VCC. Join every ground together.
+6. Wire the signals: ESP32 GPIO 10 to the strip's DIN pad, and TTP223 OUT to GPIO 3.
+7. Stick the strip in the channel behind the diffuser with the arrows pointing away from the ESP32.
+8. Fix the coil in its pocket 1.5 mm behind the back rest, and mount the touch pad under the marked spot on the top.
+9. Melt the heat-set inserts into the body, then screw the bottom plate on and add the feet.
+10. Test: the phone charges, a tap changes the light mode, and the WLED app on your phone finds the stand.
+
+### 3. Vertical LED tower
+
 ![Vertical LED tower](assets/magsafe_charger/magsafe_tower_vertical_led.jpg)
+
+A curved spine that holds the phone upright, with a glowing line up the spine and a ring of light around the round base.
+
+**Requirements**
+
+| Part | Qty | Approx. price |
+| --- | --- | --- |
+| [15W magnetic charger board with coil][mag15], 12V input | 1 | $2–3 |
+| [CH224K USB-C PD trigger board][pd] (3-pack), left on 12V | 1 | $3.45 per pack |
+| [Mini560 step-down board, 5V output][buck] | 1 | $1.94 |
+| [ESP32-C3 SuperMini][esp] | 1 | $2.50–3 |
+| [WS2812B strip, 1 m, 60 LEDs/m, white PCB, IP30][ws] (uses about 50 cm, 30 LEDs) | 1 | $3 |
+| [TTP223 touch pad][ttp] | 1 | $0.50 |
+| [Baseus 45W USB-C adapter][adapter] | 1 | $15–22 |
+| [Magnet ring sticker][ring], only if needed | 1 | $1.50 |
+| [Silicone wire, 22 and 26 AWG][wire] | 1 m each | $2–3 |
+| [M3 heat-set inserts and screws][inserts] | 4 | $2–3 |
+| [Rubber feet][feet] | 4 | $1 |
+| Steel washers or coins to weigh down the base | about 200 g | |
+| Black PLA for the spine and base, white PETG for the light inlays | about 180 g + 20 g | |
+
+Target size: base 120 mm across, total height 210 mm.
+
+**Build steps**
+
+1. Print the spine in two halves split down the middle so the LED and coil wires can run inside it. Print the base, the base lid, and the white PETG inlays for the spine line and the base ring.
+2. Load WLED onto the ESP32-C3 from [install.wled.me](https://install.wled.me). Set GPIO 10 as the LED output, 30 LEDs, a 1000 mA limit, and a button on GPIO 3.
+3. Check that the PD trigger board reads 12V.
+4. Wire 12V from the PD trigger to the charger board and to the Mini560. Wire 5V from the Mini560 to the ESP32, the strip and the TTP223, with all grounds joined.
+5. Wire ESP32 GPIO 10 to the strip's DIN pad and TTP223 OUT to GPIO 3.
+6. Cut the strip into a ring piece for the base and a piece for the spine. Chain them with short 26 AWG wires (5V to 5V, GND to GND, DO to DIN).
+7. Run the coil wires and the spine strip up through the channel inside the spine, then glue the two halves together.
+8. Fit the coil into the head of the spine, 1.5 mm behind the face.
+9. Put the weight, the electronics and the touch pad in the base, press the inlays into their grooves, then screw on the lid and add the feet.
+10. Test the charging, the tap to change modes, and the WLED app.
+
+### 4. Crescent moon
+
 ![Crescent moon](assets/magsafe_charger/magsafe_crescent_moon.jpg)
+
+A white crescent arch that holds the phone sideways inside the curve, with a warm light along the inner edge.
+
+**Requirements**
+
+| Part | Qty | Approx. price |
+| --- | --- | --- |
+| [15W magnetic charger board with coil][mag15], 12V input | 1 | $2–3 |
+| [CH224K USB-C PD trigger board][pd] (3-pack), left on 12V | 1 | $3.45 per pack |
+| [Mini560 step-down board, 5V output][buck] | 1 | $1.94 |
+| [ESP32-C3 SuperMini][esp] | 1 | $2.50–3 |
+| [WS2812B strip, 1 m, 60 LEDs/m, white PCB, IP30][ws] (uses about 35 cm, 21 LEDs) | 1 | $3 |
+| [TTP223 touch pad][ttp] | 1 | $0.50 |
+| [Baseus 45W USB-C adapter][adapter] | 1 | $15–22 |
+| [Magnet ring sticker][ring], only if needed | 1 | $1.50 |
+| [Silicone wire, 22 and 26 AWG][wire] | 1 m each | $2–3 |
+| [M3 heat-set inserts and screws][inserts] | 4 | $2–3 |
+| [Rubber feet][feet] | 4 | $1 |
+| [White matte PLA][white_pla] for the moon, white PETG for the inner light cover | about 200 g + 20 g | |
+
+Target size: 220 × 90 × 170 mm.
+
+**Build steps**
+
+1. Print the crescent in two halves (front and back) so the LED channel can be reached inside. Print the base plate and the curved white PETG diffuser for the inner edge.
+2. Load WLED onto the ESP32-C3 from [install.wled.me](https://install.wled.me). Set GPIO 10 as the LED output, 21 LEDs, a 1000 mA limit, and a button on GPIO 3. Choose a warm white colour, around 2700K, as the default.
+3. Check that the PD trigger board reads 12V.
+4. Wire 12V from the PD trigger to the charger board and to the Mini560. Wire 5V from the Mini560 to the ESP32, the strip and the TTP223, with all grounds joined.
+5. Wire ESP32 GPIO 10 to the strip's DIN pad and TTP223 OUT to GPIO 3.
+6. Stick the strip along the inner curve channel. The strip bends sideways poorly, so cut it into 5–6 short pieces and chain them with 26 AWG wires around the curve.
+7. Fit the coil 1.5 mm behind the back wall where the phone rests.
+8. Glue the halves together, snap the diffuser into the inner edge, put the electronics and touch pad in the base, then screw on the base plate and add the feet.
+9. Test the charging, the touch modes and the WLED app.
+
+### 5. Honeycomb RGB tower
+
 ![Honeycomb RGB tower](assets/magsafe_charger/magsafe_honeycomb_rgb.jpg)
+
+A black hexagon lattice tower lit from inside in shifting purple and blue, with the phone held upright on top. It suits a gaming desk.
+
+**Requirements**
+
+| Part | Qty | Approx. price |
+| --- | --- | --- |
+| [15W magnetic charger board with coil][mag15], 12V input | 1 | $2–3 |
+| [CH224K USB-C PD trigger board][pd] (3-pack), left on 12V | 1 | $3.45 per pack |
+| [Mini560 step-down board, 5V output][buck] | 1 | $1.94 |
+| [ESP32-C3 SuperMini][esp] | 1 | $2.50–3 |
+| [WS2812B strip, 1 m, 60 LEDs/m, white PCB, IP30][ws] (uses about 50 cm, 30 LEDs) | 1 | $3 |
+| [TTP223 touch pad][ttp] | 1 | $0.50 |
+| [Baseus 45W USB-C adapter][adapter] | 1 | $15–22 |
+| [Magnet ring sticker][ring], only if needed | 1 | $1.50 |
+| [Silicone wire, 22 and 26 AWG][wire] | 1 m each | $2–3 |
+| [M3 heat-set inserts and screws][inserts] | 4 | $2–3 |
+| [Rubber feet][feet] | 4 | $1 |
+| Steel washers or coins to weigh down the base | about 150 g | |
+| Black PLA for the lattice and base, white PETG for the inner glow tube | about 160 g + 40 g | |
+
+Target size: 100 × 100 × 200 mm.
+
+**Build steps**
+
+1. Print the hexagon lattice shell, the base, and a white PETG tube that sits inside the lattice to spread the light evenly.
+2. Load WLED onto the ESP32-C3 from [install.wled.me](https://install.wled.me). Set GPIO 10 as the LED output, 30 LEDs, a 1000 mA limit, and a button on GPIO 3. Save a purple-to-cyan colour wave as the default preset.
+3. Check that the PD trigger board reads 12V.
+4. Wire 12V from the PD trigger to the charger board and to the Mini560. Wire 5V from the Mini560 to the ESP32, the strip and the TTP223, with all grounds joined.
+5. Wire ESP32 GPIO 10 to the strip's DIN pad and TTP223 OUT to GPIO 3.
+6. Cut the strip into four pieces of about 12 cm and stick them up the four sides of the central post. Chain them top to bottom with 26 AWG wires.
+7. Run the coil wires up through the post and fix the coil in the top cap, 1.5 mm below the surface the phone rests on.
+8. Slide the glow tube over the post and the lattice shell over the tube. Put the weight, electronics and touch pad in the base, then screw it closed and add the feet.
+9. Test the charging, the touch modes and the WLED app.
+
+### 6. Organizer dock
+
 ![Organizer dock](assets/magsafe_charger/magsafe_organizer_dock.jpg)
+
+A desk dock that charges the iPhone sideways, the AirPods and an Apple Watch, with a pen cup and a warm glow above the wood-look base. It has three chargers, so it uses two step-down boards and needs the full 45W adapter.
+
+**Requirements**
+
+| Part | Qty | Approx. price |
+| --- | --- | --- |
+| [15W magnetic charger board with coil][mag15], 12V input | 1 | $2–3 |
+| [Apple Watch 3W magnetic charger board][watch], 5V | 1 | $1.64 |
+| [5V Qi charger board with coil][qi5] for the AirPods | 1 | $1.79 |
+| [CH224K USB-C PD trigger board][pd] (3-pack), left on 12V | 1 | $3.45 per pack |
+| [Mini560 step-down board, 5V output][buck] | 2 | $1.94 each |
+| [ESP32-C3 SuperMini][esp] | 1 | $2.50–3 |
+| [WS2812B strip, 1 m, 60 LEDs/m, white PCB, IP30][ws] (uses about 45 cm, 27 LEDs) | 1 | $3 |
+| [TTP223 touch pad][ttp] | 1 | $0.50 |
+| [INA219 current sensor][ina], optional, so the light reacts to the phone | 1 | $0.87 |
+| [Baseus 45W USB-C adapter][adapter] (required: about 33W is used) | 1 | $15–22 |
+| [Magnet ring sticker][ring], only if needed | 1 | $1.50 |
+| [Silicone wire, 22 and 26 AWG][wire] | 1 m each | $2–3 |
+| [M3 heat-set inserts and screws][inserts] | 6 | $2–3 |
+| [Rubber feet][feet] | 4 | $1 |
+| [Sand or beige PLA][beige_pla] for the body, [wood-fill or brown PLA][wood_pla] for the base, white PETG for the light ring | about 250 g + 120 g + 25 g | |
+
+Target size: 220 × 90 × 95 mm, which fits on the 256 mm P2S bed.
+
+The AirPods case must support wireless charging; a wired-only case will not charge in the dock.
+
+**Build steps**
+
+1. Print the beige body, the brown base tray, and the white PETG ring that sits between them and makes the glowing line.
+2. Load WLED onto the ESP32-C3 from [install.wled.me](https://install.wled.me). Set GPIO 10 as the LED output, 27 LEDs, a 1000 mA limit, and a button on GPIO 3.
+3. Check that the PD trigger board reads 12V.
+4. Wire 12V from the PD trigger to the phone charger board and to the inputs of both Mini560 boards.
+5. Wire the first Mini560 to the Apple Watch board and the AirPods Qi board.
+6. Wire the second Mini560 to the ESP32, the LED strip and the TTP223. Join every ground together.
+7. Wire ESP32 GPIO 10 to the strip's DIN pad and TTP223 OUT to GPIO 3. If you fit the INA219, put it in the 12V line to the phone board and connect SDA to GPIO 6 and SCL to GPIO 7. Reacting to the phone needs a custom WLED build, which is a later step.
+8. Fit the three coils: the phone coil 1.5 mm behind the cradle back, the AirPods coil 1.5 mm under the pocket floor, and the watch puck in the top mount.
+9. Stick the strip inside the light ring with the arrows running one way around, put the touch pad under the pen cup, and screw the body onto the base.
+10. Test each charger one at a time, then all three together, then the lights.
+
+### 7. Retro TV
+
 ![Retro TV](assets/magsafe_charger/magsafe_retro_tv.jpg)
+
+A small vintage TV where the phone, held sideways, becomes the screen. Orange light glows from the vents, and tapping the knob changes the light mode.
+
+**Requirements**
+
+| Part | Qty | Approx. price |
+| --- | --- | --- |
+| [15W magnetic charger board with coil][mag15], 12V input | 1 | $2–3 |
+| [CH224K USB-C PD trigger board][pd] (3-pack), left on 12V | 1 | $3.45 per pack |
+| [Mini560 step-down board, 5V output][buck] | 1 | $1.94 |
+| [ESP32-C3 SuperMini][esp] | 1 | $2.50–3 |
+| [WS2812B strip, 1 m, 60 LEDs/m, white PCB, IP30][ws] (uses about 20 cm, 12 LEDs) | 1 | $3 |
+| [TTP223 touch pad][ttp], hidden behind a knob | 1 | $0.50 |
+| [Baseus 45W USB-C adapter][adapter] | 1 | $15–22 |
+| [Magnet ring sticker][ring], only if needed | 1 | $1.50 |
+| [Silicone wire, 22 and 26 AWG][wire] | 1 m each | $2–3 |
+| [M3 heat-set inserts and screws][inserts] | 4 | $2–3 |
+| [Rubber feet][feet] | 4 | $1 |
+| [Cream PLA][beige_pla] for the body, orange PETG (A1 in the AMS) for the knobs and legs, white PETG for the vent covers | about 220 g + 20 g + 10 g | |
+
+Target size: 190 × 110 × 150 mm.
+
+**Build steps**
+
+1. Print the TV body, the back panel, the knobs, the legs and the white PETG vent covers.
+2. Load WLED onto the ESP32-C3 from [install.wled.me](https://install.wled.me). Set GPIO 10 as the LED output, 12 LEDs, a 1000 mA limit, and a button on GPIO 3. Save an orange glow as the default preset.
+3. Check that the PD trigger board reads 12V.
+4. Wire 12V from the PD trigger to the charger board and to the Mini560. Wire 5V from the Mini560 to the ESP32, the strip and the TTP223, with all grounds joined.
+5. Wire ESP32 GPIO 10 to the strip's DIN pad and TTP223 OUT to GPIO 3.
+6. Cut the strip into two pieces, one behind each vent, and chain them with 26 AWG wires.
+7. Fix the coil 1.5 mm behind the back of the screen recess, and fit the touch pad behind the top knob so tapping the knob changes mode.
+8. Press in the vent covers, glue on the knobs and legs, then screw on the back panel and add the feet.
+9. Test the charging, a tap on the knob, and the WLED app.
+
+### 8. Infinity glow
+
 ![Infinity glow](assets/magsafe_charger/magsafe_infinity_glow.jpg)
+
+A smoky see-through PETG figure-eight that glows from inside, with the phone held upright on top. It is the hardest of the eight: it needs translucent filament and supports under the loop.
+
+**Requirements**
+
+| Part | Qty | Approx. price |
+| --- | --- | --- |
+| [15W magnetic charger board with coil][mag15], 12V input | 1 | $2–3 |
+| [CH224K USB-C PD trigger board][pd] (3-pack), left on 12V | 1 | $3.45 per pack |
+| [Mini560 step-down board, 5V output][buck] | 1 | $1.94 |
+| [ESP32-C3 SuperMini][esp] | 1 | $2.50–3 |
+| [WS2812B strip, 1 m, 60 LEDs/m, white PCB, IP30][ws] (uses about 50 cm, 30 LEDs) | 1 | $3 |
+| [TTP223 touch pad][ttp] | 1 | $0.50 |
+| [Baseus 45W USB-C adapter][adapter] | 1 | $15–22 |
+| [Magnet ring sticker][ring], only if needed | 1 | $1.50 |
+| [Silicone wire, 22 and 26 AWG][wire] | 1 m each | $2–3 |
+| [M3 heat-set inserts and screws][inserts] | 4 | $2–3 |
+| [Rubber feet][feet] | 4 | $1 |
+| Steel washers or coins to weigh down the base | about 200 g | |
+| [Translucent smoke-grey PETG][smoke_petg] for the loop, black PLA for the base and phone cap | about 150 g + 100 g | |
+
+Target size: base 110 mm across, total height 200 mm.
+
+**Build steps**
+
+1. Print the loop in two halves (front and back) in translucent PETG, with tree supports under the curves. Print the black base and the phone cap.
+2. Load WLED onto the ESP32-C3 from [install.wled.me](https://install.wled.me). Set GPIO 10 as the LED output, 30 LEDs, a 1000 mA limit, and a button on GPIO 3.
+3. Check that the PD trigger board reads 12V.
+4. Wire 12V from the PD trigger to the charger board and to the Mini560. Wire 5V from the Mini560 to the ESP32, the strip and the TTP223, with all grounds joined.
+5. Wire ESP32 GPIO 10 to the strip's DIN pad and TTP223 OUT to GPIO 3.
+6. Cut the strip into short pieces of 3–4 LEDs so they can follow the loop, stick them in the groove inside one half, and chain them with 26 AWG wires.
+7. Run the coil wires up through the loop and fix the coil in the phone cap, 1.5 mm below the surface.
+8. Glue the two loop halves together, put the weight, electronics and touch pad in the base, then screw it closed and add the feet.
+9. Test the charging, the touch modes and the WLED app.
+
+### Parts links
+
+| Part | Link |
+| --- | --- |
+| 15W magnetic charger board with coil | [AliExpress item 1005010806359645][mag15] |
+| Apple Watch 3W magnetic charger board | [AliExpress search][watch] |
+| 5V Qi charger board with coil | [AliExpress item 33061774295][qi5] |
+| CH224K USB-C PD trigger board, 3-pack | [AliExpress item 1005007889747084][pd] |
+| Mini560 step-down board, 5V | [AliExpress item 1005012462207466][buck] |
+| Baseus 45W USB-C adapter | [AliExpress item 1005007694286164][adapter] |
+| ESP32-C3 SuperMini | [AliExpress item 1005005969274031][esp] |
+| WS2812B strip, 60 LEDs/m | [AliExpress item 32742461421][ws] |
+| TTP223 touch pad | [AliExpress item 1005001402074696][ttp] |
+| INA219 current sensor | [AliExpress item 33047166203][ina] |
+| Magnet ring sticker | [AliExpress item 1005006996788265][ring] |
+| Silicone wire | [AliExpress search][wire] |
+| M3 heat-set inserts | [AliExpress search][inserts] |
+| Rubber feet | [AliExpress search][feet] |
+| White matte PLA | [AliExpress search][white_pla] |
+| Sand or beige PLA | [AliExpress search][beige_pla] |
+| Wood-fill PLA | [AliExpress search][wood_pla] |
+| Translucent smoke PETG | [AliExpress search][smoke_petg] |
+
+[mag15]: https://www.aliexpress.com/item/1005010806359645.html
+[watch]: https://www.aliexpress.com/w/wholesale-apple-watch-wireless-charging-module.html
+[qi5]: https://www.aliexpress.com/item/33061774295.html
+[pd]: https://www.aliexpress.com/item/1005007889747084.html
+[buck]: https://www.aliexpress.com/item/1005012462207466.html
+[adapter]: https://www.aliexpress.com/item/1005007694286164.html
+[esp]: https://www.aliexpress.com/item/1005005969274031.html
+[ws]: https://www.aliexpress.com/item/32742461421.html
+[ttp]: https://www.aliexpress.com/item/1005001402074696.html
+[ina]: https://www.aliexpress.com/item/33047166203.html
+[ring]: https://www.aliexpress.com/item/1005006996788265.html
+[wire]: https://www.aliexpress.com/w/wholesale-silicone-wire-22awg.html
+[inserts]: https://www.aliexpress.com/w/wholesale-m3-heat-set-insert-kit.html
+[feet]: https://www.aliexpress.com/w/wholesale-adhesive-rubber-feet.html
+[white_pla]: https://www.aliexpress.com/w/wholesale-white-matte-pla-filament.html
+[beige_pla]: https://www.aliexpress.com/w/wholesale-beige-pla-filament.html
+[wood_pla]: https://www.aliexpress.com/w/wholesale-wood-pla-filament.html
+[smoke_petg]: https://www.aliexpress.com/w/wholesale-translucent-petg-filament.html
 
 ## Studio lamps
 
